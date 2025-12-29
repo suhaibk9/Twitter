@@ -1,5 +1,5 @@
 import { FcLike } from "react-icons/fc";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import moment from "moment";
 import { VscSaveAs } from "react-icons/vsc";
 import { MdCancel } from "react-icons/md";
@@ -17,9 +17,21 @@ const Tweet = ({
   const [editVal, setEditVal] = useState(content);
   const isEditMode = editingTweetId === id;
   const displayDate = moment(createdAt).fromNow();
+  
+  // Update editVal when content changes
+  useEffect(() => {
+    setEditVal(content);
+  }, [content]);
+  
   const handleEditClick = () => {
     if (isEditMode) {
-      handleEditTweet(id, editVal);
+      if (editVal.trim()) {
+        handleEditTweet(id, editVal);
+      } else {
+        // Don't save empty content
+        setEditVal(content);
+        setEditingTweetId(null);
+      }
     } else {
       setEditingTweetId(id);
     }

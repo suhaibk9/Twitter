@@ -6,7 +6,7 @@ const AddTweet = ({ insertNewTweet, isEditMode }) => {
   const [text, setText] = useState("");
   const uid = new ShortUniqueId({ length: 10 });
   const handleAddNewTweet = () => {
-    if (text) {
+    if (text.trim()) {
       const newTweet = {
         id: uid.rnd(),
         content: text,
@@ -33,6 +33,7 @@ const AddTweet = ({ insertNewTweet, isEditMode }) => {
         className="add-tweet-input"
         type="text"
         placeholder="What's happening?"
+        disabled={isEditMode}
       />
       <button
         disabled={isEditMode}
