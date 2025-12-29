@@ -1,0 +1,77 @@
+html {
+  box-sizing: border-box;
+}
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+}
+.tweet-list {
+  list-style-type: none;
+}
+
+.tweet-wrapper {
+  border: 1px solid black;
+  padding: 10px;
+  width: 600px;
+  margin: 0 auto 10px auto;
+  display: flex;
+  justify-content: space-between;
+}
+.tweetBox {
+  width: 80%;
+}
+.tweet-content {
+  font-size: larger;
+}
+.tweet-date{
+  font-size: smaller;
+}
+.likes {
+  font-size: x-small;
+  margin-top: 5px;
+}
+.editAndDateBox{
+  display: flex;
+flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.add-tweet-input {
+  width: 400px;
+  padding: 8px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.add-tweet-input:focus {
+  outline: none;
+  border-color: #1da1f2;
+}
+
+.add-tweet-button {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: white;
+  background-color: #1da1f2;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-tweet-button:hover {
+  background-color: #1a8cd8;
+}
+.edit-inputbox{width: 100%;}
+.add-tweet-button:disabled{
+  background-color: gray;
+}
